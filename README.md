@@ -6,28 +6,14 @@
 
 ---
 
-## 🧠 Powered by Mistral-Nemo AI
-**Running on Blackbox AI**
-
-<div align="center">
-  <table>
-    <tr>
-      <td align="center" width="50%">
-        <a href="https://mistral.ai" target="_blank">
-          <img src="https://avatars.githubusercontent.com/u/132372032?s=200&v=4" alt="Mistral AI" width="100"/>
-        </a>
-        <br/>
-        <sub><b>Mistral AI</b></sub>
-      </td>
-      <td align="center" width="50%">
-        <a href="https://blackbox.ai" target="_blank">
-          <img src="https://www.blackbox.ai/logo-white.svg" alt="Blackbox AI" width="140" style="filter: brightness(0);"/>
-        </a>
-        <br/>
-        <sub><b>Blackbox AI</b></sub>
-      </td>
-    </tr>
-  </table>
+## 🧠 Powered by Mistral-Nemo AI **Running on Blackbox AI**
+<div align="">
+  <a href="https://mistral.ai" target="_blank">
+    <img src="https://avatars.githubusercontent.com/u/132372032?s=200&v=4" alt="Mistral AI" height="40"/>
+  </a>
+  <a href="https://blackbox.ai" target="_blank">
+    <img src="https://logomakerr.ai/uploads/output/2024/03/17/eb4670c2376a91c3aeb110c32c438df5.jpg" height="40"/>
+  </a>
 </div>
 
 
