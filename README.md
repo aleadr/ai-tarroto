@@ -10,19 +10,26 @@
 **Running on Blackbox AI**
 
 <div align="center">
-  <a href="https://mistral.ai" target="_blank">
-    <img src="https://avatars.githubusercontent.com/u/132372032?s=200&v=4"
-         alt="Mistral AI"
-         width="120"/>
-  </a>
-  &nbsp;&nbsp;&nbsp;&nbsp;
-  <a href="https://blackbox.ai" target="_blank">
-    <img src="https://www.blackbox.ai/logo-white.svg"
-         alt="Blackbox AI"
-         width="120"
-         style="filter: invert(1);"/>
-  </a>
+  <table>
+    <tr>
+      <td align="center" width="50%">
+        <a href="https://mistral.ai" target="_blank">
+          <img src="https://avatars.githubusercontent.com/u/132372032?s=200&v=4" alt="Mistral AI" width="100"/>
+        </a>
+        <br/>
+        <sub><b>Mistral AI</b></sub>
+      </td>
+      <td align="center" width="50%">
+        <a href="https://blackbox.ai" target="_blank">
+          <img src="https://www.blackbox.ai/logo-white.svg" alt="Blackbox AI" width="140" style="filter: brightness(0);"/>
+        </a>
+        <br/>
+        <sub><b>Blackbox AI</b></sub>
+      </td>
+    </tr>
+  </table>
 </div>
+
 
 Tarroto goes beyond simple card definitions. We harness the advanced capabilities of **Mistral-Nemo**, a cutting-edge AI model, to act as your personal Tarot Evangelist.
 
