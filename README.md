@@ -87,4 +87,5 @@ Crafted with intention by **aleadr**.
 ---
 *"The cards tell a story, but you hold the pen."* ✨
 
-<p align="center">Made with ☕ from 'Hemera Coffee' (Instagram: @hemeracoffee) in Cikarang, Jawa Barat, Indonesia 2025.</p>
+<p align="center">Made in Cikarang.<br/> Jawa Barat, Indonesia.<br/> Accompanied by a good cup of coffee ☕ from 🅾 <a href="https://www.instagram.com/hemeracoffee/">@hemeracoffee</a>. <br/> 2025.</p>
+
