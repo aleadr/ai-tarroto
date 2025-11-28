@@ -1,0 +1,486 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #0d1b2a 0%, #d4a373 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  margin: 0;
+  padding: 2rem 0;
+  color: #0d1b2a;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.app {
+  text-align: center;
+  background: rgba(233, 220, 201, 0.85); /* Soft Sand with transparency */
+  padding: 2rem;
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(13, 27, 42, 0.4); /* Deep Midnight Blue shadow */
+  max-width: 600px;
+  width: 90%;
+  min-height: fit-content;
+  display: flex;
+  flex-direction: column;
+  margin: 1rem auto;
+  transition: all 0.3s ease;
+}
+
+.app.expanded {
+  padding: 2.5rem;
+  margin: 2rem auto;
+}
+
+.app.expanded2 {
+  padding: 0.5rem;
+  margin: 2rem auto;
+  margin-top: 0rem;
+  align-items: center;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  text-shadow: 2px 2px 4px rgba(13, 27, 42, 0.3);
+  color: #0d1b2a; /* Deep Midnight Blue */
+}
+
+p {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  opacity: 0.9;
+  color: #2e4a3f; /* Forest Green */
+}
+
+.advice-section {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.advice-section label {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 0.3rem;
+  font-weight: 500;
+  color: #2e4a3f; /* Forest Green */
+}
+
+#adviceInput {
+  width: 100%;
+  padding: 8px;
+  border: 2px solid rgba(46, 74, 63, 0.3); /* Forest Green with transparency */
+  border-radius: 8px;
+  background: rgba(13, 27, 42, 0.05); /* Very light Deep Midnight Blue */
+  color: #0d1b2a; /* Deep Midnight Blue */
+  font-size: 0.9rem;
+  resize: none;
+  height: 60px;
+  backdrop-filter: blur(5px);
+}
+
+#adviceInput::placeholder {
+  color: rgba(108, 117, 125, 0.7); /* Smoke Gray with transparency */
+}
+
+#adviceInput:focus {
+  outline: none;
+  border-color: #c96a2b; /* Burnt Orange */
+  background: rgba(233, 220, 201, 0.3); /* Light Soft Sand */
+}
+
+.char-count {
+  text-align: right;
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  opacity: 0.8;
+  color: #6c757d; /* Smoke Gray */
+}
+
+button {
+  background: #c96a2b; /* Burnt Orange */
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  font-size: 0.9rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 2px 4px rgba(13, 27, 42, 0.2); /* Subtle Deep Midnight Blue shadow */
+}
+
+button:hover {
+  background: #b05a20; /* Darker Burnt Orange */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(13, 27, 42, 0.3);
+}
+
+button:disabled {
+  background: #6c757d; /* Smoke Gray */
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+#newReadingButton {
+  background: #2e4a3f; /* Forest Green */
+  margin-top: 1rem;
+}
+
+#newReadingButton:hover {
+  background: #1f3329; /* Darker Forest Green */
+}
+
+#message {
+  font-size: 0.9rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem;
+  background: rgba(176, 137, 104, 0.15); /* Light Antique Gold */
+  border-radius: 10px;
+  min-height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #2e4a3f; /* Forest Green */
+  border: 1px solid rgba(176, 137, 104, 0.3); /* Antique Gold border */
+}
+
+.tarot-cards-container {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  min-height: 150px;
+}
+
+.tarot-card {
+  width: 90px;
+  height: 180px;
+  cursor: pointer;
+}
+
+.loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.reading-result {
+  margin-top: 0.5rem;
+  padding: 0.8rem;
+  background: rgba(46, 74, 63, 0.1); /* Very light Forest Green */
+  border-radius: 12px;
+  border-left: 4px solid #b08968; /* Antique Gold */
+  text-align: left;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  backdrop-filter: blur(5px);
+  color: #0d1b2a; /* Deep Midnight Blue */
+  box-shadow: 0 2px 8px rgba(13, 27, 42, 0.15);
+  flex-grow: 1;
+  overflow-y: auto;
+}
+
+.reading-result p {
+  margin-bottom: 0;
+  opacity: 0.95;
+  color: #2e4a3f; /* Forest Green */
+}
+
+.hidden {
+  display: none;
+}
+
+/* Wave Loading Animation Styles */
+.wave-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(176, 137, 104, 0.1);
+  border-radius: 10px;
+  border: 1px solid rgba(176, 137, 104, 0.2);
+}
+
+.wave-text {
+  font-size: 1rem;
+  font-weight: 500;
+  color: #2e4a3f;
+  margin-bottom: 0.8rem;
+}
+
+.wave-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 30px;
+}
+
+.wave-bar {
+  width: 4px;
+  height: 8px;
+  background: linear-gradient(to top, #c96a2b, #d4a373);
+  border-radius: 2px;
+  animation: waveAnimation 1.2s ease-in-out infinite;
+}
+
+.wave-bar:nth-child(1) { animation-delay: 0s; }
+.wave-bar:nth-child(2) { animation-delay: 0.1s; }
+.wave-bar:nth-child(3) { animation-delay: 0.2s; }
+.wave-bar:nth-child(4) { animation-delay: 0.3s; }
+.wave-bar:nth-child(5) {
+  animation-delay: 0.8s;
+}
+
+.donate-info-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.donate-info-modal {
+  background: linear-gradient(135deg, #2c1810 0%, #1a0f0a 100%);
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  max-width: 90%;
+  width: 400px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.donate-info-modal h3 {
+  color: #ffd700;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.donate-info-modal p {
+  color: #fff;
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.donate-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.donate-btn {
+  background: linear-gradient(135deg, #c96a2b 0%, #b08968 100%) !important;
+  border: none !important;
+  padding: 0.8rem 1.5rem !important;
+  color: white !important;
+  font-weight: 500 !important;
+  text-shadow: 1px 1px 2px rgba(13, 27, 42, 0.3) !important;
+  box-shadow: 0 2px 8px rgba(201, 106, 43, 0.3) !important;
+}
+
+.next-time-btn {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 0.8rem 1.5rem;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.next-time-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@keyframes waveAnimation {
+  0%, 100% {
+    height: 8px;
+    opacity: 0.6;
+  }
+  50% {
+    height: 24px;
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drawCard {
+  0% {
+    transform: translateY(100px) rotate(-10deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+    opacity: 1;
+  }
+}
+
+.tarot-card {
+  animation: drawCard 0.6s ease-out;
+}
+
+.tarot-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.tarot-card:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+#message {
+  animation: fadeIn 0.5s ease;
+}
+
+.reading-result {
+  animation: fadeIn 0.8s ease;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 1rem 0;
+  }
+  
+  h1 {
+    font-size: 1.8rem;
+  }
+  
+  .app {
+    padding: 1.5rem;
+    margin: 0.5rem auto;
+    width: 95%;
+  }
+  
+  .app.expanded {
+    padding: 2rem;
+    margin: 1rem auto;
+  }
+  
+  .tarot-card {
+    width: 85px;
+    height: 150px;
+  }
+  
+  .tarot-card-image {
+    height: 100px;
+  }
+  
+  .tarot-card-name {
+    font-size: 0.65rem;
+  }
+  
+  .tarot-card-meaning {
+    font-size: 0.6rem;
+  }
+  
+  .reading-result {
+    padding: 1rem;
+    font-size: 0.9rem;
+    margin-top: 1rem;
+  }
+  
+  #adviceInput {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+  
+  button {
+    padding: 10px 24px;
+    font-size: 1rem;
+  }
+  
+  /* Wave Loading Mobile Styles */
+  .wave-loading {
+    padding: 0.8rem;
+  }
+  
+  .wave-text {
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+  }
+  
+  .wave-container {
+    height: 25px;
+    gap: 2px;
+  }
+  
+  .wave-bar {
+    width: 3px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tarot-cards-container {
+    gap: 0.3rem;
+  }
+  
+  .tarot-card {
+    width: 75px;
+    height: 165px;
+  }
+  
+  .tarot-card-image {
+    height: 105px;
+  }
+  
+  .tarot-card-name {
+    font-size: 0.6rem;
+    margin-bottom: 0.15rem;
+  }
+  
+  .tarot-card-meaning {
+    font-size: 0.55rem;
+  }
+  
+  h1 {
+    font-size: 1.6rem;
+  }
+  
+  .app {
+    width: 98%;
+    padding: 1.2rem;
+  }
+  
+  .app.expanded {
+    padding: 1.8rem;
+  }
+}

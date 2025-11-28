@@ -1,0 +1,16 @@
+{
+    "name": "Tarot Card Reader",
+    "short_name": "Tarot Reader",
+    "description": "Free online tarot card readings with mystical guidance",
+    "icons": [
+        {
+            "src": "favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml"
+        }
+    ],
+    "start_url": "/",
+    "display": "standalone",
+    "theme_color": "#4d94ff",
+    "background_color": "#ffffff"
+}

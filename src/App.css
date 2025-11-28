@@ -1,0 +1,102 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
+}
+
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0;
+  margin: 0;
+}
+
+.tip-buttons-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0.5rem auto;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, rgba(142, 68, 173, 0.05), rgba(142, 68, 173, 0.1));
+  border-radius: 8px;
+  backdrop-filter: blur(5px);
+  box-shadow: 
+    0 2px 10px rgba(142, 68, 173, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(142, 68, 173, 0.2);
+  transition: all 0.3s ease;
+}
+
+.tip-btn {
+  background: linear-gradient(135deg, #8e44ad, #9b59b6);
+  color: white;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 
+    0 2px 8px rgba(142, 68, 173, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  max-width: 180px;
+}
+
+.tip-btn::before {
+  content: '✨';
+  margin-right: 4px;
+  font-size: 1rem;
+}
+
+.tip-btn:hover {
+  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+  transform: translateY(-1px);
+  box-shadow: 
+    0 4px 12px rgba(142, 68, 173, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.tip-btn:active {
+  transform: translateY(0);
+  box-shadow: 
+    0 2px 4px rgba(142, 68, 173, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .tip-buttons-container {
+    margin: 0.5rem 1rem;
+    padding: 0.5rem;
+    border-radius: 6px;
+  }
+  
+  .tip-btn {
+    font-size: 0.85rem;
+    padding: 0.5rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .tip-buttons-container {
+    margin: 0.5rem 0.5rem;
+  }
+  
+  .tip-btn {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+  }
+}
