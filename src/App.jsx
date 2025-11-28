@@ -110,7 +110,8 @@ function App() {
           textAlign: 'center',
           opacity: 0.8
         }}>
-          Made with ☕ in <a
+          Made in Cikarang, Jawa Barat, Indonesia.<br />
+          Accompanied with a good cup of coffee from 🅾 <a
             href="https://www.instagram.com/hemeracoffee"
             target="_blank"
             rel="noopener noreferrer"
@@ -125,9 +126,7 @@ function App() {
             }}
             onMouseEnter={(e) => e.target.style.color = '#2e4a3f'}
             onMouseLeave={(e) => e.target.style.color = '#6c757d'}
-          >
-            Hemera Coffee
-          </a>, Cikarang, Indonesia.<br />
+          >Hemera Coffee</a>.<br />
           2025.
         </p>
       </div>
